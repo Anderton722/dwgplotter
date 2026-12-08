@@ -1,0 +1,44 @@
+name: Site checks
+# Uptime every 2 hours; broken links and page speed weekly. A failed run emails the repo owner.
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check key pages return 200
+        run: |
+          for u in https://dwgplotter.com/ https://dwgplotter.com/dwg-versions/ https://dwgplotter.com/samples/ https://dwgplotter.com/sitemap.xml; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$u"); echo "$c $u"
+            [ "$c" = 200 ] || fail=1
+          done
+          [ -z "$fail" ]
+  links:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 5 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get sitemap URLs
+        run: curl -sL https://dwgplotter.com/sitemap.xml | grep -oE '<loc>[^<]+' | sed 's/<loc>//' > urls.txt && wc -l urls.txt
+      - name: Check links on every page
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 4 --accept 200,201,204,301,302,403,429 --exclude-mail --files-from urls.txt
+          fail: true
+  speed:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 5 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lighthouse on key pages
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://dwgplotter.com/
+            https://dwgplotter.com/dwg-versions/
+            https://dwgplotter.com/samples/
+          temporaryPublicStorage: false
+          uploadArtifacts: true

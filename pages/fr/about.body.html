@@ -7,6 +7,11 @@
 <h2>Comment ça marche</h2>
 <p>Quand vous ouvrez un dessin, la page le lit avec <a href="https://www.gnu.org/software/libredwg/" rel="noopener">LibreDWG</a>, un lecteur DWG libre du projet GNU, compilé pour fonctionner dans le navigateur. Les fichiers DXF sont lus avec dxf-parser. La page dessine ensuite chaque présentation avec ses épaisseurs, types de ligne et couleurs, puis crée un PDF vectoriel avec pdf-lib. Tout se passe dans l'onglet de votre navigateur. Le fichier ne quitte jamais votre ordinateur.</p>
 
+<h2>Comment il est testé</h2>
+<p>Chaque modification du lecteur est vérifiée sur 56 dessins réels issus de bureaux d'études, enregistrés depuis AutoCAD R14 jusqu'au format 2018 actuel, avec plans, coupes, cartouches, références externes, tableaux et hachures. Une nouvelle version n'est publiée que si tous ces dessins s'ouvrent toujours, présentent les mêmes feuilles et s'impriment comme avant.</p>
+<p>Pour six de ces dessins, nous avons aussi les PDF tracés par AutoCAD lui-même. Chaque feuille est comparée au PDF d'AutoCAD ligne par ligne et mot par mot : tout changement qui déplace, supprime ou redessine un élément est repéré avant d'arriver sur le site. En novembre 2026, par exemple, une version plus récente du lecteur DWG a été écartée parce qu'elle perdait des étiquettes de multi-repères et des tableaux dans 35 des 56 dessins.</p>
+<p>Ce qui ne correspond pas exactement à AutoCAD est indiqué dans les guides : le texte utilise une police à trait unique proche plutôt que les polices d'AutoCAD, les objets OLE incorporés ne sont pas dessinés et les multilignes sont approchées.</p>
+
 <h2>Logiciel libre</h2>
 <p>Tout le site est un logiciel libre sous licence publique générale GNU v3. Vous pouvez lire le <a href="https://github.com/Anderton722/dwgplotter" rel="noopener">code source</a>, vérifier que rien n'est envoyé, utiliser votre propre copie ou proposer des améliorations. Les bibliothèques utilisées sont listées dans les <a href="https://github.com/Anderton722/dwgplotter/blob/main/NOTICE.md" rel="noopener">crédits</a>.</p>
 

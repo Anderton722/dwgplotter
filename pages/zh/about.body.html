@@ -7,6 +7,11 @@
 <h2>工作原理</h2>
 <p>打开图纸时，页面使用 <a href="https://www.gnu.org/software/libredwg/" rel="noopener">LibreDWG</a>（GNU 项目的开源 DWG 读取库，已编译为可在浏览器中运行）读取它。DXF 文件使用 dxf-parser 读取。随后页面按线宽、线型和颜色绘制每个布局，并用 pdf-lib 生成矢量 PDF。这一切都在你的浏览器标签页中完成，文件始终不会离开你的电脑。</p>
 
+<h2>如何测试</h2>
+<p>阅读器的每一次改动，都会用 56 张来自真实设计单位的图纸进行检查。这些图纸由 AutoCAD R14 到当前 2018 格式保存，包含平面图、剖面图、图框、外部参照、表格和填充。只有当所有图纸都能打开、列出的图纸相同、打印结果与之前一致时，新版本才会上线。</p>
+<p>其中六张图纸还有 AutoCAD 自己打印的 PDF。我们把每张图与 AutoCAD 的 PDF 逐条线、逐个字进行对比，任何移动、缺失或重绘的内容都会在上线前被发现。例如在 2026 年 11 月，一个较新的 DWG 阅读器版本因为在 56 张图纸中的 35 张里丢失了多重引线标注和表格而没有被采用。</p>
+<p>与 AutoCAD 不完全一致的地方会在指南中如实说明：文字使用相似的单线字体而非 AutoCAD 字体，嵌入的 OLE 对象不显示，多线为近似绘制。</p>
+
 <h2>开源</h2>
 <p>整个网站是遵循 GNU 通用公共许可证第 3 版的自由软件。你可以阅读<a href="https://github.com/Anderton722/dwgplotter" rel="noopener">源代码</a>，核实没有任何上传，运行自己的副本，或提出改进建议。所用的库列在<a href="https://github.com/Anderton722/dwgplotter/blob/main/NOTICE.md" rel="noopener">致谢</a>中。</p>
 

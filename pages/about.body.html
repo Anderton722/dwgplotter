@@ -7,6 +7,11 @@
 <h2>How it works</h2>
 <p>When you open a drawing, the page reads it with <a href="https://www.gnu.org/software/libredwg/" rel="noopener">LibreDWG</a>, an open-source DWG reader from the GNU project, compiled to run inside the browser. DXF files are read with dxf-parser. The page then draws each layout with its lineweights, linetypes and colours, and writes a vector PDF with pdf-lib. All of this happens in your browser tab. The file never leaves your computer.</p>
 
+<h2>How it is tested</h2>
+<p>Every change to the reader is checked against a set of 56 real drawings from working offices, saved by AutoCAD R14 up to the current 2018 format, with plans, sections, title blocks, xrefs, tables and hatches. A new version is only released when every one of those drawings still opens, lists the same sheets and prints the same as before.</p>
+<p>For six of the drawings we also have the PDFs that AutoCAD itself plotted. Each sheet is compared with AutoCAD's PDF line by line and word by word, so a change that moves, drops or redraws anything shows up before it reaches the site. In November 2026, for example, a newer release of the DWG reader was turned down because it dropped multileader labels and tables in 35 of the 56 drawings.</p>
+<p>What is known not to match AutoCAD exactly is listed openly in the guides: lettering uses a similar single-stroke font rather than the AutoCAD fonts, embedded OLE objects are not drawn, and multi-lines are approximated.</p>
+
 <h2>Open source</h2>
 <p>The whole site is free software under the GNU General Public License v3. You can read the <a href="https://github.com/Anderton722/dwgplotter" rel="noopener">source code</a>, check that nothing is uploaded, run your own copy, or suggest improvements. The libraries it uses are listed in the <a href="https://github.com/Anderton722/dwgplotter/blob/main/NOTICE.md" rel="noopener">credits</a>.</p>
 

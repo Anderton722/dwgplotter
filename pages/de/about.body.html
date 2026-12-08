@@ -7,6 +7,11 @@
 <h2>So funktioniert es</h2>
 <p>Wenn Sie eine Zeichnung öffnen, liest die Seite sie mit <a href="https://www.gnu.org/software/libredwg/" rel="noopener">LibreDWG</a>, einem freien DWG-Leser des GNU-Projekts, der für den Browser kompiliert ist. DXF-Dateien werden mit dxf-parser gelesen. Danach zeichnet die Seite jedes Layout mit Linienstärken, Linientypen und Farben und erzeugt mit pdf-lib eine Vektor-PDF. Alles geschieht in Ihrem Browser-Tab. Die Datei verlässt nie Ihren Computer.</p>
 
+<h2>Wie getestet wird</h2>
+<p>Jede Änderung am Leser wird an 56 echten Zeichnungen aus Planungsbüros geprüft, gespeichert von AutoCAD R14 bis zum aktuellen 2018-Format, mit Grundrissen, Schnitten, Schriftfeldern, Xrefs, Tabellen und Schraffuren. Eine neue Version geht nur online, wenn sich alle diese Zeichnungen weiterhin öffnen lassen, dieselben Blätter zeigen und genauso drucken wie zuvor.</p>
+<p>Für sechs dieser Zeichnungen liegen außerdem die PDFs vor, die AutoCAD selbst geplottet hat. Jedes Blatt wird Linie für Linie und Wort für Wort mit dem AutoCAD-PDF verglichen, sodass jede Änderung, die etwas verschiebt, weglässt oder neu zeichnet, vor der Veröffentlichung auffällt. Im November 2026 wurde zum Beispiel eine neuere Version des DWG-Lesers abgelehnt, weil sie in 35 der 56 Zeichnungen Multiführungs-Beschriftungen und Tabellen verlor.</p>
+<p>Was bekanntermaßen nicht genau mit AutoCAD übereinstimmt, steht offen in den Anleitungen: Texte verwenden eine ähnliche Einstrichschrift statt der AutoCAD-Schriften, eingebettete OLE-Objekte werden nicht gezeichnet, und Multilinien werden angenähert.</p>
+
 <h2>Open Source</h2>
 <p>Die gesamte Website ist freie Software unter der GNU General Public License v3. Sie können den <a href="https://github.com/Anderton722/dwgplotter" rel="noopener">Quellcode</a> lesen, prüfen, dass nichts hochgeladen wird, eine eigene Kopie betreiben oder Verbesserungen vorschlagen. Die verwendeten Bibliotheken stehen in den <a href="https://github.com/Anderton722/dwgplotter/blob/main/NOTICE.md" rel="noopener">Danksagungen</a>.</p>
 

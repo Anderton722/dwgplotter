@@ -35,6 +35,7 @@ def home(lang):
            'applicationCategory': 'DesignApplication', 'operatingSystem': 'Any (runs in a web browser)', 'browserRequirements': 'Requires JavaScript and WebAssembly', 'inLanguage': HL[lang],
            'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
            'license': 'https://www.gnu.org/licenses/gpl-3.0.html', 'image': 'https://dwgplotter.com/og.png',
+           'author': {'@type': 'Person', '@id': 'https://dwgplotter.com/about/#sean', 'name': 'Sean'}, 'creator': {'@id': 'https://dwgplotter.com/about/#sean'},
            'featureList': [d[f'why.{i}t'].rstrip('.。') for i in range(1, 7)]}
     pairs = [(d[f'faq.{i}q'], d[f'faq.{i}a']) for i in range(1, 10) if f'faq.{i}q' in d]
     out({'@context': 'https://schema.org', '@graph': [app, faq(pairs)]})

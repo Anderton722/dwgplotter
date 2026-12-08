@@ -6,6 +6,7 @@ cp -r plotter dist/plotter
 cp engine.js dwgworker.js dxf.js shx.js pdfctx.js LICENSE NOTICE.md dist/
 cp -r vendor/libredwg vendor/*.js vendor/*.json vendor/*.txt dist/vendor/
 printf '/  /plotter/  200\n' > dist/_redirects
+printf '/samples/  /free-sample-dxf-files/  301\n/samples  /free-sample-dxf-files/  301\n' >> dist/_redirects # folder of the pack's files; its index is the sample page
 # 8 Dec 2026: the per-version AC pages were merged into /dwg-versions/ (LEARNING.md); old URLs 301 there.
 for l in '' /es /fr /de /zh; do for v in 1015 1018 1021 1024 1027 1032; do
   printf '%s/ac%s/  %s/dwg-versions/  301\n%s/ac%s  %s/dwg-versions/  301\n' "$l" "$v" "$l" "$l" "$v" "$l" >> dist/_redirects

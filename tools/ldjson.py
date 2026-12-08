@@ -46,6 +46,7 @@ def guide(path, url, home, title):
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'DWG Plotter', 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url}]}
+    pairs = [(q, a) for q, a in pairs if q.rstrip().endswith(('?', '？'))][:4]  # SEO audit D6: real questions only, at most 4
     graph = [crumbs] + ([faq(pairs)] if pairs else [])
     slug = url.rstrip('/').rsplit('/', 1)[-1]
     if slug in APPS:  # the guide is itself a way into the tool: describe the free web app too

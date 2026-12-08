@@ -12,7 +12,7 @@ HREFLANG_BASE() { # slug (may be empty for the home page)
   printf '<link rel="alternate" hreflang="x-default" href="https://dwgplotter.com/%s/">\n' "$1"
 }
 # guides for doing something with a drawing: their first button becomes a drop box that opens the file in the app (tools/dropbox.py)
-TOOLS="dwg-viewer dxf-viewer open-dwg-on-mac open-dwg-without-autocad open-dwg-on-chromebook dwg-to-pdf dxf-to-pdf dwg-to-png multiple-layouts-to-pdf measure-dwg-online dwg-to-pdf-black-and-white dwg-to-pdf-with-xrefs"
+TOOLS="dwg-viewer dxf-viewer open-dwg-on-mac open-dwg-without-autocad dwg-to-pdf dxf-to-pdf dwg-to-png multiple-layouts-to-pdf measure-dwg-online dwg-to-pdf-black-and-white dwg-to-pdf-with-xrefs"
 EXTRA="it pt" # languages with only a few guides (listed in pages/guides-extra.tsv); their links to the app and footer pages go to the English ones
 GUIDES() { # column of pages/guides.tsv, language prefix, current slug, heading: links to every other guide in that language
   [ "$3" = privacy ] && return

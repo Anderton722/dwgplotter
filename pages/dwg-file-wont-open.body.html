@@ -2,7 +2,7 @@
 <p class="lead">Most DWG files that fail to open have one of a handful of problems. Work down this list to find yours.</p>
 <p><a class="cta" href="/">Try opening it here</a></p>
 
-<p>More help with specific errors: <a href="/drawing-file-is-not-valid/">"Drawing file is not valid"</a> and <a href="/dwg-incompatible-version/">created by an incompatible version</a>.</p>
+<p>More help with specific errors: <a href="/dwg-file-wont-open/#not-valid">"Drawing file is not valid"</a> and <a href="/dwg-incompatible-version/">created by an incompatible version</a>.</p>
 
 <h2>1. The download is incomplete or damaged</h2>
 <p>Email systems and messaging apps sometimes cut off or block DWG attachments. Check the file size: a drawing of a few kilobytes, or 0 bytes, is broken. Ask the sender to send it again, ideally zipped or through a file-sharing link.</p>
@@ -29,5 +29,41 @@
 
 <h2>7. It is very large</h2>
 <p>A drawing of hundreds of megabytes may exceed the memory of a browser or a small laptop. Close other tabs and use a desktop computer, or ask for the sheets you need as PDFs.</p>
+
+<h2 id="not-valid">"Drawing file is not valid": causes and fixes</h2>
+<h3>First, check what the file is</h3>
+<p>Drop it into the <a href="/dwg-version-checker/">DWG version checker</a>. It reads only the first bytes, in your browser.</p>
+<ul>
+  <li><strong>It shows a version code</strong> such as AC1032 or AC1027: the file is a real DWG, and the damage is further inside. Go to the fixes below.</li>
+  <li><strong>It says the file is not a drawing:</strong> it was cut off, renamed, zipped or is a different kind of file. See "The file is not really a DWG".</li>
+</ul>
+
+<h3>Common causes</h3>
+<h4>Why does a DWG say "drawing file is not valid"?</h4>
+<p>The most common causes are an incomplete download or email attachment, a file saved while the program crashed or the network dropped, a file renamed to .dwg that is really something else, and a file saved by software that writes DWG incorrectly.</p>
+<h4>Is it caused by the file being too new?</h4>
+<p>Usually not. A file from a newer version normally gives a different message about an incompatible version. See <a href="/dwg-incompatible-version/">DWG created by an incompatible version</a>.</p>
+
+<h3>Fixes, from quickest to slowest</h3>
+<h3 class="step">1. Get a fresh copy</h4>
+<p>Check the file size. A drawing of 0 bytes or a few kilobytes is broken. Ask the sender to send it again, zipped or through a file-sharing link, because email systems sometimes cut off or block DWG attachments.</p>
+<h3 class="step">2. Open it in a different program</h4>
+<p>Programs read damaged files differently. Try the <a href="/dwg-viewer/">free DWG viewer</a> here: if it opens, save the drawing as a PDF straight away.</p>
+<h3 class="step">3. Use the backup file</h4>
+<p>AutoCAD keeps the previous save as a .bak file in the same folder. Copy it, rename the copy from .bak to .dwg and open it. You lose only the changes since the last save.</p>
+<h3 class="step">4. Look for an autosave file</h4>
+<p>Autosave files end in .sv$ and are kept in the temporary folder set in the program's options. Copy one, rename it to .dwg and open it.</p>
+<h3 class="step">5. Run Recover in AutoCAD</h4>
+<p>If you have AutoCAD or a similar CAD program, use the RECOVER command (or "Drawing Utilities &gt; Recover") instead of a normal open. It repairs what it can and reports what it fixed. Run AUDIT afterwards.</p>
+<h3 class="step">6. Insert it into a new drawing</h4>
+<p>If Recover fails, start a new drawing and insert the damaged file as a block, or attach it as an xref. This sometimes brings back the geometry when the file's header is damaged.</p>
+
+<h3>The file is not really a DWG</h3>
+<ul>
+  <li><strong>It is zipped.</strong> Names like drawing.dwg.zip, or a file that is really a zip, need unzipping first.</li>
+  <li><strong>It is a different .dwg.</strong> A few unrelated programs use the .dwg ending.</li>
+  <li><strong>It is a DXF or PDF that was renamed.</strong> Rename it back and open it as that kind of file.</li>
+</ul>
+<p>More reasons a drawing will not open are on <a href="/dwg-file-wont-open/">DWG file won't open</a>.</p>
 
 <p><a class="cta" href="/">Open a DWG now</a></p>

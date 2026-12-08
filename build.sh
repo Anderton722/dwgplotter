@@ -7,6 +7,10 @@ cp engine.js dwgworker.js dxf.js shx.js pdfctx.js LICENSE NOTICE.md dist/
 cp -r vendor/libredwg vendor/*.js vendor/*.json vendor/*.txt dist/vendor/
 printf '/  /plotter/  200\n' > dist/_redirects
 printf '/samples/  /free-sample-dxf-files/  301\n/samples  /free-sample-dxf-files/  301\n' >> dist/_redirects # folder of the pack's files; its index is the sample page
+# 8 Dec 2026: twin pages merged (SEO audit D1): Chromebook into the Mac page, "not valid" into "won't open".
+for l in '' /es /fr /de /zh /it /pt; do
+  printf '%s/open-dwg-on-chromebook/  %s/open-dwg-on-mac/  301\n%s/drawing-file-is-not-valid/  %s/dwg-file-wont-open/  301\n' "$l" "$l" "$l" "$l" >> dist/_redirects
+done
 # 8 Dec 2026: the per-version AC pages were merged into /dwg-versions/ (LEARNING.md); old URLs 301 there.
 for l in '' /es /fr /de /zh; do for v in 1015 1018 1021 1024 1027 1032; do
   printf '%s/ac%s/  %s/dwg-versions/  301\n%s/ac%s  %s/dwg-versions/  301\n' "$l" "$v" "$l" "$l" "$v" "$l" >> dist/_redirects
@@ -21,7 +25,7 @@ cp pages/llms.txt dist/llms.txt # a plain summary of the site for AI assistants 
 cp -r img dist/img
 cp -r pages/samples dist/samples # free sample pack (tools/make_pack.py)
 # One copy of the app per language (/es/, /fr/, /de/, /zh/): same page, with the language set in <html lang>, its own title, description and hreflang links, and its text pre-filled.
-HREFLANG='<link rel="alternate" hreflang="en" href="https://dwgplotter.com/">\n<link rel="alternate" hreflang="es" href="https://dwgplotter.com/es/">\n<link rel="alternate" hreflang="fr" href="https://dwgplotter.com/fr/">\n<link rel="alternate" hreflang="de" href="https://dwgplotter.com/de/">\n<link rel="alternate" hreflang="zh-Hans" href="https://dwgplotter.com/zh/">\n<link rel="alternate" hreflang="x-default" href="https://dwgplotter.com/">'
+HREFLANG='<link rel="alternate" hreflang="en" href="https://dwgplotter.com/">\n<link rel="alternate" hreflang="zh-Hans" href="https://dwgplotter.com/zh/">\n<link rel="alternate" hreflang="x-default" href="https://dwgplotter.com/">'
 lang_page() { # code, html lang, title, description, og title, og description, column of pages/guides.tsv
   mkdir -p "dist/$1"; py tools/ldjson.py home "$1" > dist/.ld.html
   sed -e "/<!--LDJSON-->/{r dist/.ld.html" -e "d}" -e "s#^<meta property=\"og:url\" content=\".*\">#<meta property=\"og:url\" content=\"https://dwgplotter.com/$1/\">#" \
@@ -48,13 +52,14 @@ lang_page zh zh-Hans "DWG 转 PDF 在线转换 · CAD 在线看图 – 免费，
   printf '<url><loc>https://dwgplotter.com/</loc></url>\n'
   SLUGS="$(tr -d '\r' < pages/guides.tsv | cut -f1) about privacy $(grep -o '^page en ac[0-9]*' pages/versions.sh | cut -d' ' -f3)"
   SLUGS="$SLUGS free-sample-dxf-files"
-  for p in es fr de zh $SLUGS; do printf '<url><loc>https://dwgplotter.com/%s/</loc></url>\n' "$p"; done
+  for p in zh $SLUGS; do printf '<url><loc>https://dwgplotter.com/%s/</loc></url>\n' "$p"; done
   for p in $SLUGS; do printf '<url><loc>https://dwgplotter.com/zh/%s/</loc></url>\n' "$p"; done # only English and Chinese guides are indexed (LEARNING.md, 8 Dec)
   printf '</urlset>\n'; } > dist/sitemap.xml
 rm -f dist/.ld.html dist/.gl.html
 cp pages/version-check.js pages/handoff.js dist/
 [ -f og.png ] && cp og.png dist/og.png
 # Machine-translated guides in es/fr/de/it/pt stay for visitors but are noindexed (Google rated bulk translations low value; LEARNING.md 8 Dec). Their home pages stay indexed.
+for l in es fr de; do sed -i 's#</head>#<meta name="robots" content="noindex, follow">\n</head>#' dist/$l/index.html; done # D2: <50 visitors/28 d each (GA4 10 Nov-7 Dec: es 9, fr 2, de 2)
 for l in es fr de it pt; do find dist/$l -mindepth 2 -name index.html -exec sed -i 's#</head>#<meta name="robots" content="noindex, follow">\n</head>#' {} +; done
 # Google AdSense: account tag and Auto ads script on every page, and ads.txt authorising the account.
 ADS='ca-pub-5758232042156871'

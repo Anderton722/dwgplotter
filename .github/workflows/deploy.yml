@@ -32,6 +32,7 @@ jobs:
         run: |
           # build.sh calls "py" (the Windows launcher); point it at python here
           mkdir -p "$HOME/bin" && ln -sf "$(command -v python)" "$HOME/bin/py" && export PATH="$HOME/bin:$PATH"
+          python tools/make_pack.py   # sample DXF pack (pages/samples is git-ignored with the private drawings)
           sh build.sh
 
       - name: Deploy to Cloudflare Pages

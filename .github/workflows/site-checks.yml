@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Check key pages return 200
         run: |
-          for u in https://dwgplotter.com/ https://dwgplotter.com/dwg-versions/ https://dwgplotter.com/samples/ https://dwgplotter.com/sitemap.xml; do
+          for u in https://dwgplotter.com/ https://dwgplotter.com/dwg-versions/ https://dwgplotter.com/free-sample-dxf-files/ https://dwgplotter.com/sitemap.xml; do
             c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$u"); echo "$c $u"
             [ "$c" = 200 ] || fail=1
           done
@@ -39,6 +39,6 @@ jobs:
           urls: |
             https://dwgplotter.com/
             https://dwgplotter.com/dwg-versions/
-            https://dwgplotter.com/samples/
+            https://dwgplotter.com/free-sample-dxf-files/
           temporaryPublicStorage: false
           uploadArtifacts: true

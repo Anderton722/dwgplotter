@@ -55,7 +55,7 @@ page de what-is-a-dwg-file "Was ist eine DWG-Datei? Dateiformat, Abkürzung, kos
 page de dwg-versions "DWG-Versionen erklärt: AC1032, AC1027, AC1024 und mehr" "Alle Versionen des DWG-Formats von R12 bis 2018, mit Code und den AutoCAD-Versionen, die sie verwenden. So finden Sie die Version einer Datei heraus."
 page de dwg-version-checker "DWG-Versionsprüfer – mit welcher AutoCAD-Version gespeichert?" "Kostenlos und sofort: DWG- oder DXF-Datei ablegen und sehen, mit welcher AutoCAD-Version sie gespeichert wurde (AC1032, AC1027 …). Ohne Upload."
 
-page zh dwg-viewer "免费在线 DWG 查看器 – 无需上传、无需注册" "免费在线查看 DWG 图纸。查看所有布局，缩放、开关图层、测量距离，并保存为 PDF。不上传任何内容。"
+page zh dwg-viewer "CAD 在线看图 – 免费 DWG 查看器，无需安装、无需上传" "免费在线 CAD 看图：在浏览器中打开 DWG 图纸，查看所有布局，缩放、开关图层、测量距离，并保存为 PDF。电脑和手机都能用，无需安装，不上传任何内容。"
 page zh dxf-viewer "免费在线 DXF 查看器 – 在浏览器中查看 DXF 文件" "免费在线打开和查看 DXF 文件。缩放、图层、测量，并保存为 PDF 或图片。文件在您的电脑上读取，绝不上传。"
 page zh dwg-to-png "DWG 转 PNG 或 JPG – 免费将图纸转为图片" "在浏览器中免费将 DWG 或 DXF 图纸转为高分辨率 PNG 或 JPG 图片。可先隐藏图层，黑白或彩色。不上传任何内容。"
 page zh multiple-layouts-to-pdf "将 DWG 的所有布局打印为一个 PDF – 免费在线" "将 DWG 的所有布局打印为一个多页 PDF，每张图按各自图幅，或分别保存。免费，无需 AutoCAD，不上传任何内容。"

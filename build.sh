@@ -12,6 +12,7 @@ printf '<?xml version="1.0"?>\n<users>\n\t<user>44853333A377467F39C328ADBCA36EA9
 printf '19b80853c466891e670ada0ac219a97b' > dist/19b80853c466891e670ada0ac219a97b.txt
 sh pages/make.sh dist
 cp pages/pages.css dist/pages.css
+cp pages/llms.txt dist/llms.txt # a plain summary of the site for AI assistants that recommend tools
 cp -r img dist/img
 # One copy of the app per language (/es/, /fr/, /de/, /zh/): same page, with the language set in <html lang>, its own title, description and hreflang links, and its text pre-filled.
 HREFLANG='<link rel="alternate" hreflang="en" href="https://dwgplotter.com/">\n<link rel="alternate" hreflang="es" href="https://dwgplotter.com/es/">\n<link rel="alternate" hreflang="fr" href="https://dwgplotter.com/fr/">\n<link rel="alternate" hreflang="de" href="https://dwgplotter.com/de/">\n<link rel="alternate" hreflang="zh-Hans" href="https://dwgplotter.com/zh/">\n<link rel="alternate" hreflang="x-default" href="https://dwgplotter.com/">'
@@ -36,7 +37,7 @@ guides 2 "" > dist/.gl.html; sed -i -e "/<!--GUIDES-->/{r dist/.gl.html" -e "d}"
 lang_page es es "Convertidor de DWG a PDF – Gratis, online, sin subir archivos" "Convierte DWG y DXF a PDF gratis en tu navegador. Abre archivos DWG sin AutoCAD. Las presentaciones se imprimen tal como están dibujadas y no se sube nada." "Convertidor de DWG a PDF – Gratis, online, sin subir archivos" "Abre dibujos DWG y DXF sin AutoCAD y guárdalos como PDF. No se sube nada." 3
 lang_page fr fr "Convertisseur DWG en PDF – Gratuit, en ligne, sans envoi" "Convertissez DWG et DXF en PDF gratuitement dans votre navigateur. Ouvrez des DWG sans AutoCAD. Présentations tracées telles que dessinées, rien n'est envoyé." "Convertisseur DWG en PDF – Gratuit, en ligne, sans envoi de fichier" "Ouvrez des dessins DWG et DXF sans AutoCAD et enregistrez-les en PDF. Rien n'est envoyé." 4
 lang_page de de "DWG-in-PDF-Konverter – Kostenlos, online, ohne Upload" "DWG- und DXF-Zeichnungen kostenlos im Browser in PDF umwandeln. DWG ohne AutoCAD öffnen. Layouts wie gezeichnet drucken, nichts wird hochgeladen." "DWG-in-PDF-Konverter – Kostenlos, online, ohne Upload" "DWG- und DXF-Zeichnungen ohne AutoCAD öffnen und als PDF speichern. Nichts wird hochgeladen." 5
-lang_page zh zh-Hans "DWG 转 PDF 在线转换器 – 免费，无需上传 | DWG Plotter" "在浏览器中免费将 DWG 和 DXF 图纸转为 PDF。无需 AutoCAD 即可打开 DWG 文件。布局按原样打印，不上传任何内容。" "DWG 转 PDF 在线转换器 – 免费，无需上传" "无需 AutoCAD 即可打开 DWG 和 DXF 图纸并保存为 PDF。不上传任何内容。" 6
+lang_page zh zh-Hans "DWG 转 PDF 在线转换 · CAD 在线看图 – 免费，无需上传 | DWG Plotter" "在浏览器中免费将 DWG 和 DXF 图纸转为 PDF，或在线看图。无需 AutoCAD、无需安装，电脑和手机都能用。布局按原样打印，不上传任何内容。" "DWG 转 PDF 在线转换器 – 免费，无需上传" "无需 AutoCAD 即可打开 DWG 和 DXF 图纸并保存为 PDF。不上传任何内容。" 6
 { printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   printf '<url><loc>https://dwgplotter.com/</loc></url>\n'
   SLUGS="$(tr -d '\r' < pages/guides.tsv | cut -f1) about privacy $(grep -o '^page en ac[0-9]*' pages/versions.sh | cut -d' ' -f3)"

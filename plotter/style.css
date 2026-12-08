@@ -184,3 +184,7 @@ dialog.small[open] { display: block; }
 .topright { display: inline-flex; align-items: center; gap: 10px; }
 .langsel { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 5px 10px; cursor: pointer; }
 @media (max-width: 560px) { .topright .private { display: none; } }
+/* offer of the visitor's own language on the English page */
+.langhint { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 10px auto 0; padding: 8px 14px; max-width: 520px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-ink); font-size: 15px; }
+.langhint a { font-weight: 600; color: inherit; }
+.langhint button { border: 0; background: none; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 4px; }

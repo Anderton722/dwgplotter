@@ -1,0 +1,28 @@
+# DWG Plotter
+
+> Free tool that opens AutoCAD DWG and DXF drawings in the web browser and converts them to PDF, PNG or JPG. The drawing is read on the visitor's own computer and never uploaded. No sign-up, no install, no AutoCAD needed. Open source (https://github.com/Anderton722/dwgplotter).
+
+- Works in Chrome, Edge, Safari and Firefox on Windows, Mac, Linux, Chromebook, Android and iPhone.
+- Opens DWG files from AutoCAD R14 to the current 2018 format (AC1014 to AC1032), and DXF files. A .zip of drawings can be opened as it is.
+- Lists every layout (sheet) and prints each at its own sheet size, black and white or colour, as one PDF or separate files.
+- Viewer: zoom, switch layers on and off, measure distances. Linked drawings (xrefs) are shown when dropped in together.
+- Available in English, Chinese (中文), Spanish, French and German.
+
+## Tool
+
+- [DWG to PDF converter and viewer (English)](https://dwgplotter.com/)
+- [DWG 转 PDF、CAD 在线看图（中文）](https://dwgplotter.com/zh/)
+- [Convertidor DWG a PDF (Español)](https://dwgplotter.com/es/)
+- [Convertisseur DWG en PDF (Français)](https://dwgplotter.com/fr/)
+- [DWG in PDF (Deutsch)](https://dwgplotter.com/de/)
+
+## Guides
+
+- [Free online DWG viewer](https://dwgplotter.com/dwg-viewer/)
+- [How to convert DWG to PDF](https://dwgplotter.com/dwg-to-pdf/)
+- [Open a DWG without AutoCAD](https://dwgplotter.com/open-dwg-without-autocad/)
+- [DWG file won't open: causes and fixes](https://dwgplotter.com/dwg-file-wont-open/)
+- [DWG version checker](https://dwgplotter.com/dwg-version-checker/)
+- [DWG versions explained](https://dwgplotter.com/dwg-versions/)
+- [CAD 在线看图（中文）](https://dwgplotter.com/zh/dwg-viewer/)
+- [如何将 DWG 转为 PDF（中文）](https://dwgplotter.com/zh/dwg-to-pdf/)

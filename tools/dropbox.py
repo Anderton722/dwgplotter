@@ -19,7 +19,7 @@ m = re.search(r'^<p><a class="cta" href="([^"]*)">[^<]*</a>(.*)</p>$', text, re.
 if m:
     title, sub = TEXT[lang]
     box = (f'<label class="drop handoff" tabindex="0" data-go="{m.group(1)}">\n'
-           f'  <input type="file" accept=".dwg,.dxf" multiple hidden>\n'
+           f'  <input type="file" accept=".dwg,.dxf,.zip" multiple hidden>\n'
            f'  <strong>{title}</strong>\n  <span>{sub}</span>\n</label>\n')
     rest = m.group(2).strip()
     if rest:

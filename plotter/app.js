@@ -1,8 +1,9 @@
 import { openSet, attachXref, listItems, drawPreview, plotItem, mergePdfs, describeWarnings, listLayers, drawingUnits } from '/engine.js?v=27';
-import { t, tn, applyStatic, LANG, LANGS } from '/plotter/i18n.js?v=3';
+import { t, tn, applyStatic, LANG, LANGS } from '/plotter/i18n.js?v=4';
 
 const $ = s => document.querySelector(s);
-// usage counter: sends only an event name (never a file name or contents), to our counter and Google Analytics; failures are ignored
+// usage counter: sends only an event name (never a file name or drawing contents), to our counter and Google Analytics; failures are ignored.
+// For a file that fails to open, the event name includes its file type or DWG format code (see failKind).
 const count = e => { try { navigator.sendBeacon('/api/count?e=' + e); } catch {} try { window.gtag?.('event', e); } catch {} };
 // the page text comes from i18n.js; paper-size options and the language picker are filled in here
 applyStatic();
@@ -11,6 +12,21 @@ document.querySelectorAll('#paper option[data-size]').forEach(o => { o.textConte
   const sel = $('#lang'), home = { en: '/', es: '/es/', fr: '/fr/', de: '/de/', zh: '/zh/' };
   sel.replaceChildren(...Object.entries(LANGS).map(([k, name]) => Object.assign(document.createElement('option'), { value: home[k], textContent: name, selected: k === LANG })));
   sel.addEventListener('change', () => { location.href = sel.value; });
+  // On the English page, a browser set to one of our other languages is offered that version (a link, never an automatic redirect).
+  const want = (navigator.language || '').slice(0, 2).toLowerCase();
+  const offer = { es: 'Ver esta página en español', fr: 'Voir cette page en français', de: 'Diese Seite auf Deutsch ansehen', zh: '切换到中文版' }[want];
+  let dismissed = false; try { dismissed = localStorage.getItem('langhint') === want; } catch {}
+  if (LANG === 'en' && offer && !dismissed) {
+    const bar = Object.assign(document.createElement('p'), { className: 'langhint' }), a = Object.assign(document.createElement('a'), { href: home[want] + location.search, textContent: offer, lang: want });
+    const x = Object.assign(document.createElement('button'), { type: 'button', textContent: '×', title: 'Close' });
+    x.addEventListener('click', () => { bar.remove(); try { localStorage.setItem('langhint', want); } catch {} });
+    bar.append(a, x); document.querySelector('main').prepend(bar);
+  }
+}
+// Apps such as WeChat, QQ, Weibo and DingTalk open links in their own browser, which often cannot save files: say so up front.
+if (/MicroMessenger|QQ\/|Weibo|DingTalk|AliApp|Lark|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)) {
+  const n = Object.assign(document.createElement('div'), { className: 'notice', role: 'note', textContent: t('inapp') });
+  document.querySelector('#drop').before(n);
 }
 const sleep = (ms = 0) => new Promise(r => setTimeout(r, ms));
 const views = { drop: $('#drop-view'), loading: $('#loading-view'), work: $('#work-view') };
@@ -68,7 +84,34 @@ if (new URLSearchParams(location.search).has('open')) {
   takeHandoff().then(files => { if (files?.length) { count('open_from_guide'); openFiles(files); } }).catch(() => {});
 }
 
-const MESSAGES = { NOT_DWG: 'err.notdwg', UNREADABLE: 'err.unreadable' };
+const MESSAGES = { NOT_DWG: 'err.notdwg', UNREADABLE: 'err.unreadable', ARCHIVE: 'err.archive', NOZIP: 'err.nozip' };
+
+// A .zip (an eTransmit package, or drawings sent zipped) opens as the drawings inside it. It is read in this tab with JSZip; nothing is uploaded.
+// Names in zips made on Chinese Windows are often in GBK, not UTF-8. Some GBK bytes are also valid UTF-8, so the reading that gives Chinese characters wins.
+const decodeName = b => {
+  const as = enc => { try { return new TextDecoder(enc, { fatal: enc === 'utf-8' }).decode(b); } catch { return null; } };
+  const cjk = s => s && /[　-鿿]/.test(s), u = as('utf-8');
+  if (u !== null && (/^[\x00-\x7f]*$/.test(u) || cjk(u))) return u;
+  const g = as('gbk');
+  return cjk(g) ? g : (u ?? g ?? new TextDecoder().decode(b));
+};
+async function unzipDrawings(file) {
+  let zip;
+  try { zip = await window.JSZip.loadAsync(await file.arrayBuffer(), { decodeFileName: decodeName }); } catch (e) { throw new Error('UNREADABLE', { cause: e }); }
+  const entries = Object.values(zip.files).filter(f => !f.dir && /\.(dwg|dxf)$/i.test(f.name) && !/(^|\/)__MACOSX\//.test(f.name));
+  return Promise.all(entries.map(async f => new File([await f.async('uint8array')], f.name.split('/').pop())));
+}
+// Why a file failed, counted so the common causes can be fixed: only the file type, or the DWG format code (such as AC1032) from its first 6 bytes.
+async function failKind(files, e) {
+  if (e.message === 'NOT_DWG' || e.message === 'ARCHIVE') {
+    const x = files.map(f => (f.name.match(/\.([^.]{1,5})$/) || [, 'none'])[1].toLowerCase()).find(x => x !== 'dwg' && x !== 'dxf') || 'none';
+    return 'fail_ext_' + (/^[a-z0-9]+$/.test(x) ? x : 'other');
+  }
+  if (e.message === 'NOZIP') return 'fail_zip_empty';
+  const f = files.find(f => /\.dwg$/i.test(f.name));
+  if (!f) return 'fail_dxf';
+  try { const h = new TextDecoder().decode(await f.slice(0, 6).arrayBuffer()); return /^AC\d{4}$/.test(h) ? 'fail_' + h : 'fail_not_dwg_data'; } catch { return 'fail_other'; }
+}
 function showError(e) {
   const key = MESSAGES[e.message] || 'err.generic', box = $('#drop-error');
   box.replaceChildren(Object.assign(document.createElement('strong'), { textContent: t(key + '.t') + ' ' }), t(key + '.h'));
@@ -83,6 +126,11 @@ async function openFiles(files, sample = false) {
   const mb = files.reduce((s, f) => s + f.size, 0) / 1048576; // the reader runs in this tab, so a big file can make the page pause for a few seconds: say so first
   show('loading'); $('#loading-text').textContent = t(files.length > 1 ? 'loading.many' : 'loading.one') + (mb > 3 ? t('loading.big', { mb: Math.round(mb) }) : ''); await sleep(60);
   try {
+    if (files.some(f => /\.(rar|7z)$/i.test(f.name))) throw new Error('ARCHIVE');
+    if (files.some(f => /\.zip$/i.test(f.name))) {
+      files = (await Promise.all(files.map(f => (/\.zip$/i.test(f.name) ? unzipDrawings(f) : [f])))).flat();
+      if (!files.length) throw new Error('NOZIP');
+    }
     if (files.some(f => !/\.(dwg|dxf)$/i.test(f.name))) throw new Error('NOT_DWG');
     const set = await openSet(await Promise.all(files.map(async f => ({ name: f.name, buf: await f.arrayBuffer() }))));
     $('#loading-text').textContent = t('loading.sheets'); await sleep(10);
@@ -91,7 +139,10 @@ async function openFiles(files, sample = false) {
     state = { P: set.P, name: set.mainName || files[0].name, items, token, hidden: new Set(), sample };
     buildWork(); renderXrefs(ignoredMessage(set.ignored)); show('work'); renderThumbs(); promptXrefs();
     count(sample ? 'open_sample' : files.some(f => /\.dwg$/i.test(f.name)) ? 'open_dwg' : 'open_dxf');
-  } catch (e) { console.error(e); count('open_fail'); if (token === state.token) { show('drop'); showError(e); } }
+  } catch (e) {
+    console.error(e); count('open_fail'); failKind(files, e).then(count, () => {});
+    if (token === state.token) { show('drop'); showError(e); }
+  }
 }
 const ignoredMessage = names => (names.length ? tn('ign', names.length, { names: names.join(', ') }) : '');
 

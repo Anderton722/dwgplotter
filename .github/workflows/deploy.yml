@@ -49,3 +49,9 @@ jobs:
           BEFORE="${{ github.event.before }}"
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
           python tools/indexnow_changed.py "$BEFORE" "${{ github.sha }}" || echo "IndexNow ping failed (deploy is fine)"
+      - name: Submit English URLs to Bing (only when the BING_API_KEY secret exists)
+        if: success()
+        shell: bash
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: python tools/bing_submit.py || echo "Bing submission failed (deploy is fine)"

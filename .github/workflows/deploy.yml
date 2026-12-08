@@ -1,0 +1,50 @@
+# Builds the site with build.sh and deploys it to the existing Cloudflare Pages project "dwgplotter",
+# then tells IndexNow about the pages that changed. Secrets live in the repo settings, never in files.
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.repository == 'Anderton722/dwgplotter'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build dist
+        shell: bash
+        run: |
+          # build.sh calls "py" (the Windows launcher); point it at python here
+          mkdir -p "$HOME/bin" && ln -sf "$(command -v python)" "$HOME/bin/py" && export PATH="$HOME/bin:$PATH"
+          sh build.sh
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=dwgplotter --branch=main --commit-dirty=true
+
+      - name: Ping IndexNow with changed pages
+        if: success()
+        shell: bash
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
+          python tools/indexnow_changed.py "$BEFORE" "${{ github.sha }}" || echo "IndexNow ping failed (deploy is fine)"

@@ -107,3 +107,6 @@ page zh privacy "隐私政策" "DWG Plotter 如何处理您的图纸和数据。
 . pages/make-wave.sh
 . pages/versions.sh
 . pages/extra.sh
+# free sample pack page (English and Chinese only; files from tools/make_pack.py)
+page en free-sample-dxf-files "Free Sample DXF Files to Download (CAD Test Drawings)" "Four original CAD drawings to test a viewer or converter: house plan, flange part, site plan and wiring diagram. Free to use (CC0), no sign-up."
+page zh free-sample-dxf-files "免费 DXF 示例图纸下载 – CAD 测试图纸" "四张原创 CAD 测试图纸：住宅平面、法兰零件、总平面和配电单线图。可免费使用（CC0），无需注册。"

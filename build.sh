@@ -6,6 +6,10 @@ cp -r plotter dist/plotter
 cp engine.js dwgworker.js dxf.js shx.js pdfctx.js LICENSE NOTICE.md dist/
 cp -r vendor/libredwg vendor/*.js vendor/*.json vendor/*.txt dist/vendor/
 printf '/  /plotter/  200\n' > dist/_redirects
+# 8 Dec 2026: the per-version AC pages were merged into /dwg-versions/ (LEARNING.md); old URLs 301 there.
+for l in '' /es /fr /de /zh; do for v in 1015 1018 1021 1024 1027 1032; do
+  printf '%s/ac%s/  %s/dwg-versions/  301\n%s/ac%s  %s/dwg-versions/  301\n' "$l" "$v" "$l" "$l" "$v" "$l" >> dist/_redirects
+done; done
 printf 'User-agent: *\nAllow: /\nSitemap: https://dwgplotter.com/sitemap.xml\n' > dist/robots.txt
 # Bing Webmaster Tools ownership file, and the IndexNow key (tools/indexnow.py pings Bing with changed URLs).
 printf '<?xml version="1.0"?>\n<users>\n\t<user>44853333A377467F39C328ADBCA36EA9</user>\n</users>\n' > dist/BingSiteAuth.xml
@@ -14,6 +18,7 @@ sh pages/make.sh dist
 cp pages/pages.css dist/pages.css
 cp pages/llms.txt dist/llms.txt # a plain summary of the site for AI assistants that recommend tools
 cp -r img dist/img
+cp -r pages/samples dist/samples # free sample pack (tools/make_pack.py)
 # One copy of the app per language (/es/, /fr/, /de/, /zh/): same page, with the language set in <html lang>, its own title, description and hreflang links, and its text pre-filled.
 HREFLANG='<link rel="alternate" hreflang="en" href="https://dwgplotter.com/">\n<link rel="alternate" hreflang="es" href="https://dwgplotter.com/es/">\n<link rel="alternate" hreflang="fr" href="https://dwgplotter.com/fr/">\n<link rel="alternate" hreflang="de" href="https://dwgplotter.com/de/">\n<link rel="alternate" hreflang="zh-Hans" href="https://dwgplotter.com/zh/">\n<link rel="alternate" hreflang="x-default" href="https://dwgplotter.com/">'
 lang_page() { # code, html lang, title, description, og title, og description, column of pages/guides.tsv
@@ -41,6 +46,7 @@ lang_page zh zh-Hans "DWG 转 PDF 在线转换 · CAD 在线看图 – 免费，
 { printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   printf '<url><loc>https://dwgplotter.com/</loc></url>\n'
   SLUGS="$(tr -d '\r' < pages/guides.tsv | cut -f1) about privacy $(grep -o '^page en ac[0-9]*' pages/versions.sh | cut -d' ' -f3)"
+  SLUGS="$SLUGS free-sample-dxf-files"
   for p in es fr de zh $SLUGS; do printf '<url><loc>https://dwgplotter.com/%s/</loc></url>\n' "$p"; done
   for p in $SLUGS; do printf '<url><loc>https://dwgplotter.com/zh/%s/</loc></url>\n' "$p"; done # only English and Chinese guides are indexed (LEARNING.md, 8 Dec)
   printf '</urlset>\n'; } > dist/sitemap.xml

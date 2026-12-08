@@ -26,3 +26,4 @@
 - [DWG versions explained](https://dwgplotter.com/dwg-versions/)
 - [CAD 在线看图（中文）](https://dwgplotter.com/zh/dwg-viewer/)
 - [如何将 DWG 转为 PDF（中文）](https://dwgplotter.com/zh/dwg-to-pdf/)
+- Free sample DXF drawings (CC0): https://dwgplotter.com/free-sample-dxf-files/

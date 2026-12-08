@@ -6,24 +6,40 @@
 - Opens DWG files from AutoCAD R14 to the current 2018 format (AC1014 to AC1032), and DXF files. A .zip of drawings can be opened as it is.
 - Lists every layout (sheet) and prints each at its own sheet size, black and white or colour, as one PDF or separate files.
 - Viewer: zoom, switch layers on and off, measure distances. Linked drawings (xrefs) are shown when dropped in together.
-- Available in English, Chinese (中文), Spanish, French and German.
+- Available in English and Chinese (中文).
 
 ## Tool
 
-- [DWG to PDF converter and viewer (English)](https://dwgplotter.com/)
-- [DWG 转 PDF、CAD 在线看图（中文）](https://dwgplotter.com/zh/)
-- [Convertidor DWG a PDF (Español)](https://dwgplotter.com/es/)
-- [Convertisseur DWG en PDF (Français)](https://dwgplotter.com/fr/)
-- [DWG in PDF (Deutsch)](https://dwgplotter.com/de/)
+- [DWG to PDF converter and viewer](https://dwgplotter.com/): Converts DWG and DXF to PDF, PNG or JPG in the browser, free, with no upload.
+- [DWG 转 PDF、CAD 在线看图（中文）](https://dwgplotter.com/zh/): Chinese version of the converter and viewer.
 
-## Guides
+## Guides and answers
 
-- [Free online DWG viewer](https://dwgplotter.com/dwg-viewer/)
-- [How to convert DWG to PDF](https://dwgplotter.com/dwg-to-pdf/)
-- [Open a DWG without AutoCAD](https://dwgplotter.com/open-dwg-without-autocad/)
-- [DWG file won't open: causes and fixes](https://dwgplotter.com/dwg-file-wont-open/)
-- [DWG version checker](https://dwgplotter.com/dwg-version-checker/)
-- [DWG versions explained](https://dwgplotter.com/dwg-versions/)
-- [CAD 在线看图（中文）](https://dwgplotter.com/zh/dwg-viewer/)
-- [如何将 DWG 转为 PDF（中文）](https://dwgplotter.com/zh/dwg-to-pdf/)
-- Free sample DXF drawings (CC0): https://dwgplotter.com/free-sample-dxf-files/
+- [How to convert DWG to PDF](https://dwgplotter.com/dwg-to-pdf/): Steps to turn a DWG into a vector PDF free, without AutoCAD or uploading.
+- [Free online DWG viewer](https://dwgplotter.com/dwg-viewer/): View DWG sheets, zoom, layers and measure in the browser, nothing installed.
+- [Free online DXF viewer](https://dwgplotter.com/dxf-viewer/): View DXF files in the browser.
+- [DXF to PDF](https://dwgplotter.com/dxf-to-pdf/): Convert a DXF drawing to PDF free in the browser.
+- [DWG to PNG or JPG](https://dwgplotter.com/dwg-to-png/): Save a DWG sheet as a PNG or JPG image.
+- [Print every layout into one PDF](https://dwgplotter.com/multiple-layouts-to-pdf/): Plot all layouts (sheets) of a DWG into one combined PDF.
+- [DWG to PDF in black and white](https://dwgplotter.com/dwg-to-pdf-black-and-white/): Print a DWG to a monochrome PDF with lineweights kept.
+- [DWG to PDF with xrefs](https://dwgplotter.com/dwg-to-pdf-with-xrefs/): Include linked drawings (xrefs) when converting to PDF.
+- [Measure a DWG online](https://dwgplotter.com/measure-dwg-online/): Measure distances in a DWG with snapping, no CAD software.
+- [Open a DWG without AutoCAD](https://dwgplotter.com/open-dwg-without-autocad/): Free ways to open DWG files when you do not have AutoCAD.
+- [Open a DWG on a Mac](https://dwgplotter.com/open-dwg-on-mac/): How to open DWG files on macOS without AutoCAD.
+- [DWG file won't open: causes and fixes](https://dwgplotter.com/dwg-file-wont-open/): Why a DWG fails to open (damaged, zipped, wrong version, not a DWG) and what to do.
+- [DWG from an incompatible version](https://dwgplotter.com/dwg-incompatible-version/): Fix "created by an incompatible version" errors when opening a DWG.
+- [What is a DWG file?](https://dwgplotter.com/what-is-a-dwg-file/): What the DWG format is and which programs open it.
+- [DWG versions explained](https://dwgplotter.com/dwg-versions/): Table of DWG version codes AC1002 to AC1032 and the AutoCAD releases that use each.
+- [DWG version checker](https://dwgplotter.com/dwg-version-checker/): Find which AutoCAD version saved a DWG file, read locally.
+- [AC1032](https://dwgplotter.com/dwg-versions/#ac1032): AC1032 is the AutoCAD 2018 format, used by AutoCAD 2018 to 2026.
+- [AC1027](https://dwgplotter.com/dwg-versions/#ac1027): AC1027 is the AutoCAD 2013 format, used by AutoCAD 2013 to 2017.
+- [AC1024](https://dwgplotter.com/dwg-versions/#ac1024): AC1024 is the AutoCAD 2010 format, used by AutoCAD 2010 to 2012.
+- [AC1021](https://dwgplotter.com/dwg-versions/#ac1021): AC1021 is the AutoCAD 2007 format, used by AutoCAD 2007 to 2009.
+- [AC1018](https://dwgplotter.com/dwg-versions/#ac1018): AC1018 is the AutoCAD 2004 format, used by AutoCAD 2004 to 2006.
+- [AC1015](https://dwgplotter.com/dwg-versions/#ac1015): AC1015 is the AutoCAD 2000 format, used by AutoCAD 2000 to 2002.
+- [Free sample DXF files](https://dwgplotter.com/free-sample-dxf-files/): Free CC0 sample DXF drawings to test CAD software.
+
+## Chinese guides
+
+- [CAD 在线看图](https://dwgplotter.com/zh/dwg-viewer/)
+- [如何将 DWG 转为 PDF](https://dwgplotter.com/zh/dwg-to-pdf/)

@@ -2,7 +2,7 @@
 // Plurals: "key.one" is used when n is 1, otherwise "key.other". {name} placeholders are filled in by t() and tn().
 const en = {
   badge: 'Your drawings are never uploaded', h1a: 'Convert DWG to PDF.', h1b: 'Free, in your browser.',
-  lead: 'Open DWG and DXF drawings without AutoCAD. No software needed, nothing uploaded.',
+  lead: 'DWG Plotter converts DWG and DXF to PDF in your browser, free, with no upload: files never leave your computer. No AutoCAD or sign-up needed.',
   'drop.title': 'Drop a DWG or DXF file here', 'drop.sub': 'or click to choose one',
   fine: 'Your drawing is never uploaded. If it links to other DWG files (xrefs), drop them in together, or drop the .zip they came in.',
   'about.1h': 'DWG to PDF, without AutoCAD',

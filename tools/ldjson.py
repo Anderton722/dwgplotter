@@ -31,8 +31,8 @@ def strings(lang):
 def home(lang):
     d = strings(lang)
     url = 'https://dwgplotter.com' + HOME[lang]
-    app = {'@type': 'SoftwareApplication', 'name': 'DWG Plotter', 'url': url, 'description': d['lead'],
-           'applicationCategory': 'DesignApplication', 'operatingSystem': 'Any (runs in a web browser)', 'inLanguage': HL[lang],
+    app = {'@type': 'WebApplication', 'name': 'DWG Plotter', 'url': url, 'description': d['lead'],
+           'applicationCategory': 'DesignApplication', 'operatingSystem': 'Any (runs in a web browser)', 'browserRequirements': 'Requires JavaScript and WebAssembly', 'inLanguage': HL[lang],
            'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
            'license': 'https://www.gnu.org/licenses/gpl-3.0.html', 'image': 'https://dwgplotter.com/og.png',
            'featureList': [d[f'why.{i}t'].rstrip('.。') for i in range(1, 7)]}

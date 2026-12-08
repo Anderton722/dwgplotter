@@ -42,15 +42,16 @@ lang_page zh zh-Hans "DWG 转 PDF 在线转换 · CAD 在线看图 – 免费，
   printf '<url><loc>https://dwgplotter.com/</loc></url>\n'
   SLUGS="$(tr -d '\r' < pages/guides.tsv | cut -f1) about privacy $(grep -o '^page en ac[0-9]*' pages/versions.sh | cut -d' ' -f3)"
   for p in es fr de zh $SLUGS; do printf '<url><loc>https://dwgplotter.com/%s/</loc></url>\n' "$p"; done
-  for l in es fr de zh; do for p in $SLUGS; do printf '<url><loc>https://dwgplotter.com/%s/%s/</loc></url>\n' "$l" "$p"; done; done
-  for l in it pt; do for p in $(tr -d '\r' < pages/guides-extra.tsv | cut -f1); do printf '<url><loc>https://dwgplotter.com/%s/%s/</loc></url>\n' "$l" "$p"; done; done
+  for p in $SLUGS; do printf '<url><loc>https://dwgplotter.com/zh/%s/</loc></url>\n' "$p"; done # only English and Chinese guides are indexed (LEARNING.md, 8 Dec)
   printf '</urlset>\n'; } > dist/sitemap.xml
 rm -f dist/.ld.html dist/.gl.html
 cp pages/version-check.js pages/handoff.js dist/
 [ -f og.png ] && cp og.png dist/og.png
+# Machine-translated guides in es/fr/de/it/pt stay for visitors but are noindexed (Google rated bulk translations low value; LEARNING.md 8 Dec). Their home pages stay indexed.
+for l in es fr de it pt; do find dist/$l -mindepth 2 -name index.html -exec sed -i 's#</head>#<meta name="robots" content="noindex, follow">\n</head>#' {} +; done
 # Google AdSense: account tag and Auto ads script on every page, and ads.txt authorising the account.
 ADS='ca-pub-5758232042156871'
-find dist -name '*.html' -exec sed -i "s#</head>#<meta name=\"google-adsense-account\" content=\"$ADS\">\n<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$ADS\" crossorigin=\"anonymous\"></script>\n</head>#" {} +
+find dist -name '*.html' -not -path 'dist/zh/*' -exec sed -i "s#</head>#<meta name=\"google-adsense-account\" content=\"$ADS\">\n<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$ADS\" crossorigin=\"anonymous\"></script>\n</head>#" {} +
 printf 'google.com, pub-5758232042156871, DIRECT, f08c47fec0942fa0\n' > dist/ads.txt
 # Google Analytics 4 (with consent defaults for the EEA, UK and Switzerland) before </head> on every page.
 py -c "import pathlib,sys; t=pathlib.Path('pages/ga4.html').read_text(encoding='utf-8'); [p.write_text(p.read_text(encoding='utf-8').replace('</head>', t+'</head>',1), encoding='utf-8') for p in pathlib.Path('dist').rglob('*.html')]"

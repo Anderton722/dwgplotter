@@ -17,6 +17,16 @@ Open a DWG or DXF drawing without AutoCAD and save it as a PDF. Nothing is uploa
 
 Guides: [DWG to PDF](https://dwgplotter.com/dwg-to-pdf/) · [DWG viewer](https://dwgplotter.com/dwg-viewer/) · [Open DWG without AutoCAD](https://dwgplotter.com/open-dwg-without-autocad/) · [DWG version checker](https://dwgplotter.com/dwg-version-checker/) · [DWG file won't open](https://dwgplotter.com/dwg-file-wont-open/)
 
+中文：免费 CAD 在线看图和 DWG 转 PDF 工具，在浏览器中运行，图纸不会上传。[dwgplotter.com/zh/](https://dwgplotter.com/zh/)
+
+**Try it in 5 seconds:** [open the built-in sample drawing](https://dwgplotter.com/?sample) (a small house plan, no file needed).
+
+## Why another DWG viewer?
+
+- **Private by design:** no upload, no account, no server. Useful for drawings under NDA or on locked-down work PCs.
+- **Plots like CAD does:** layouts at their real sheet size with lineweights, not a raster screenshot.
+- **Free software:** GPL v3, built on LibreDWG, dxf-parser, pdf-lib and JSZip (see [NOTICE.md](NOTICE.md)).
+
 ## Run it
 
 It is a static site. Serve this folder with any web server and open `plotter/`:

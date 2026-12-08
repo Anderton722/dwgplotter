@@ -3,11 +3,12 @@
 # Bodies live in pages/<slug>.body.html and pages/<lang>/<slug>.body.html. Run from the project root: sh pages/make.sh <outdir>
 OUT="${1:-.}"
 HREFLANG_BASE() { # slug (may be empty for the home page)
-  for l in en es fr de zh-Hans; do
+  for l in en zh-Hans; do
     case $l in en) p="/$1/";; zh-Hans) p="/zh/$1/";; *) p="/$l/$1/";; esac
     printf '<link rel="alternate" hreflang="%s" href="https://dwgplotter.com%s">\n' "$l" "$p"
   done
-  for l in $EXTRA; do [ -f "pages/$l/$1.body.html" ] && printf '<link rel="alternate" hreflang="%s" href="https://dwgplotter.com/%s/%s/">\n' "$l" "$l" "$1"; done
+  # it/pt guides are noindexed, so they get no hreflang
+  : #  for l in $EXTRA; do [ -f "pages/$l/$1.body.html" ] && printf '<link rel="alternate" hreflang="%s" href="https://dwgplotter.com/%s/%s/">\n' "$l" "$l" "$1"; done
   printf '<link rel="alternate" hreflang="x-default" href="https://dwgplotter.com/%s/">\n' "$1"
 }
 # guides for doing something with a drawing: their first button becomes a drop box that opens the file in the app (tools/dropbox.py)

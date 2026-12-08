@@ -43,7 +43,10 @@ class DXF:
         for p in (a, b): self.line(lay, p[0] - h * .4 * (ux + nx), p[1] - h * .4 * (uy + ny), p[0] + h * .4 * (ux + nx), p[1] + h * .4 * (uy + ny))
         self.text(lay, (a[0] + b[0]) / 2 + nx * h * .5, (a[1] + b[1]) / 2 + ny * h * .5, h, label or f'{round(L)}', 1)
 
-    def save(self, path, units, ext):
+    def insert(self, lay, name, x, y, s=1.0):
+        self.ents.append(self.g((0, 'INSERT'), (8, lay), (2, name), (10, x), (20, y), (30, 0), (41, s), (42, s), (43, s)))
+
+    def save(self, path, units, ext, blocks=()):
         g = self.g
         hdr = g((0, 'SECTION'), (2, 'HEADER'), (9, '$ACADVER'), (1, 'AC1015'), (9, '$INSUNITS'), (70, units), (9, '$MEASUREMENT'), (70, 1),
                 (9, '$EXTMIN'), (10, 0), (20, 0), (30, 0), (9, '$EXTMAX'), (10, ext[0]), (20, ext[1]), (30, 0), (0, 'ENDSEC'))
@@ -53,7 +56,8 @@ class DXF:
                (0, 'LTYPE'), (2, 'CENTER'), (70, 0), (3, 'Center ____ _ ____'), (72, 65), (73, 4), (40, 20.0), (49, 12.0), (49, -3.0), (49, 2.0), (49, -3.0), (0, 'ENDTAB'))
         la = g((0, 'TABLE'), (2, 'LAYER'), (70, len(self.layers))) + ''.join(
             g((0, 'LAYER'), (2, n), (70, 0), (62, c), (6, l), (370, w)) for n, c, w, l in self.layers) + g((0, 'ENDTAB'))
-        body = hdr + g((0, 'SECTION'), (2, 'TABLES')) + lt + la + g((0, 'ENDSEC'), (0, 'SECTION'), (2, 'ENTITIES')) + ''.join(self.ents) + g((0, 'ENDSEC'), (0, 'EOF'))
+        blk = g((0, 'SECTION'), (2, 'BLOCKS')) + ''.join(g((0, 'BLOCK'), (8, '0'), (2, b), (70, 0), (10, 0), (20, 0), (30, 0), (3, b), (1, ''), (0, 'ENDBLK'), (8, '0')) for b in blocks) + g((0, 'ENDSEC'))
+        body = hdr + g((0, 'SECTION'), (2, 'TABLES')) + lt + la + g((0, 'ENDSEC')) + blk + g((0, 'SECTION'), (2, 'ENTITIES')) + ''.join(self.ents) + g((0, 'ENDSEC'), (0, 'EOF'))
         path.write_text(body, encoding='utf-8', newline='\r\n')
         return path
 
@@ -108,9 +112,18 @@ def wiring():  # simple electrical single-line diagram, no units
     return d.save(OUT / 'distribution-board-single-line.dxf', 0, (240, 200))
 
 
+def xref_site():  # a site layout that shows the house drawing as an xref (an empty block named after the file)
+    d = DXF([('0', 7, 25, 'CONTINUOUS'), ('BOUNDARY', 1, 50, 'DASHED'), ('ROAD', 7, 35, 'CONTINUOUS'), ('XREF', 7, 25, 'CONTINUOUS'), ('TEXT', 2, 25, 'CONTINUOUS')])
+    d.poly('BOUNDARY', [(2000, 3000), (64000, 3000), (64000, 26000), (2000, 26000)], True)
+    d.line('ROAD', 0, 1000, 66000, 1000); d.line('ROAD', 0, -6000, 66000, -6000); d.text('TEXT', 33000, -3200, 600, 'ACCESS ROAD', 1)
+    d.insert('XREF', 'house-plan-and-elevation-mm', 0, 0)
+    d.text('TEXT', 2000, -9500, 900, 'SITE LAYOUT WITH HOUSE XREF'); d.text('TEXT', 2000, -10900, 400, 'The house is linked from house-plan-and-elevation-mm.dxf. DWG Plotter sample, free to use (CC0).')
+    return d.save(OUT / 'site-layout-with-xref.dxf', 4, (66000, 27000), blocks=['house-plan-and-elevation-mm'])
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    files = [flange(), site_plan(), wiring()]
+    files = [flange(), site_plan(), wiring(), xref_site()]
     house = OUT / 'house-plan-and-elevation-mm.dxf'; shutil.copy(ROOT / 'plotter' / 'sample.dxf', house); files.insert(0, house)
     with zipfile.ZipFile(OUT / 'dwgplotter-sample-drawings.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         for f in files: z.write(f, f.name)

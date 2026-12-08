@@ -1,12 +1,14 @@
 # DWG Plotter
 
-> Free tool that opens AutoCAD DWG and DXF drawings in the web browser and converts them to PDF, PNG or JPG. The drawing is read on the visitor's own computer and never uploaded. No sign-up, no install, no AutoCAD needed. Open source (https://github.com/Anderton722/dwgplotter).
+> DWG Plotter: free in-browser DWG/DXF viewer and PDF plotter, no upload, by Sean Anderton. Free tool that opens AutoCAD DWG and DXF drawings in the web browser and converts them to PDF, PNG or JPG. The drawing is read on the visitor's own computer and never uploaded. No sign-up, no install, no AutoCAD needed. Open source (https://github.com/Anderton722/dwgplotter).
 
 - Works in Chrome, Edge, Safari and Firefox on Windows, Mac, Linux, Chromebook, Android and iPhone.
 - Opens DWG files from AutoCAD R14 to the current 2018 format (AC1014 to AC1032), and DXF files. A .zip of drawings can be opened as it is.
 - Lists every layout (sheet) and prints each at its own sheet size, black and white or colour, as one PDF or separate files.
 - Viewer: zoom, switch layers on and off, measure distances. Linked drawings (xrefs) are shown when dropped in together.
 - Available in English and Chinese (中文).
+
+Full text of every English page: https://dwgplotter.com/llms-full.txt
 
 ## Tool
 
@@ -37,6 +39,7 @@
 - [AC1021](https://dwgplotter.com/dwg-versions/#ac1021): AC1021 is the AutoCAD 2007 format, used by AutoCAD 2007 to 2009.
 - [AC1018](https://dwgplotter.com/dwg-versions/#ac1018): AC1018 is the AutoCAD 2004 format, used by AutoCAD 2004 to 2006.
 - [AC1015](https://dwgplotter.com/dwg-versions/#ac1015): AC1015 is the AutoCAD 2000 format, used by AutoCAD 2000 to 2002.
+- [Free DWG viewers compared (2026)](https://dwgplotter.com/free-dwg-viewers-compared/): Desktop, online (upload) and in-browser (no upload) free DWG viewers compared by feature.
 - [Free sample DXF files](https://dwgplotter.com/free-sample-dxf-files/): Free CC0 sample DXF drawings to test CAD software.
 
 ## Chinese guides

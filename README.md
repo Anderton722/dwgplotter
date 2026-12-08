@@ -1,6 +1,6 @@
 # DWG Plotter
 
-**Free DWG to PDF converter and DWG viewer that runs entirely in your browser. Try it at [dwgplotter.com](https://dwgplotter.com/).**
+**DWG Plotter: free in-browser DWG/DXF viewer and PDF plotter, no upload, by Sean Anderton. Try it at [dwgplotter.com](https://dwgplotter.com/).**
 
 Open a DWG or DXF drawing without AutoCAD and save it as a PDF. Nothing is uploaded: the drawing is read and plotted on your own device by [LibreDWG](https://www.gnu.org/software/libredwg/) compiled to WebAssembly.
 

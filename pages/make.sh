@@ -35,6 +35,7 @@ page() { # lang, slug, title, description
   fpre="$pre"; case $lang in it|pt) fpre="";; esac
   body="pages/$slug.body.html"; [ "$lang" != en ] && body="pages/$lang/$slug.body.html"
   canon="https://dwgplotter.com$pre/$slug/"; mkdir -p "$dir"
+  mod=$(git log -1 --format=%cs -- "$body" 2>/dev/null); [ -n "$mod" ] || mod=$(date +%F); export DATE_MOD="$mod"
   full="$title | DWG Plotter"; [ "$(printf %s "$full" | py -c "import sys; print(len(sys.stdin.read()))")" -gt 60 ] && full="$title"
   cat > "$dir/index.html" <<EOF
 <!doctype html>
@@ -55,7 +56,7 @@ $(HREFLANG_BASE "$slug")
 $(py tools/ldjson.py faq "$body" "$canon" "https://dwgplotter.com$home" "$title")
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%271.5%27 y=%271.5%27 width=%2721%27 height=%2721%27 rx=%276.5%27 fill=%27%234f46e5%27/%3E%3Cpath d=%27M7 15.5 11 9l3 4 3-5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.9%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/plotter/style.css?v=21">
-<link rel="stylesheet" href="/pages.css?v=5">
+<link rel="stylesheet" href="/pages.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -63,7 +64,7 @@ $(py tools/ldjson.py faq "$body" "$canon" "https://dwgplotter.com$home" "$title"
   <span class="private">$badge</span>
 </header>
 <main class="doc">
-$(case " $TOOLS " in *" $slug "*) py tools/dropbox.py "$body" "$lang";; *) cat "$body";; esac)
+$( (case " $TOOLS " in *" $slug "*) py tools/dropbox.py "$body" "$lang";; *) cat "$body";; esac) | py tools/guidehead.py "$lang" "$slug" "$mod")
 $(GUIDES "$col" "$pre" "$slug" "$more")
 </main>
 <footer class="foot">$free <a href="https://github.com/Anderton722/dwgplotter" rel="noopener">$src</a> · <a href="https://github.com/Anderton722/dwgplotter/blob/main/NOTICE.md" rel="noopener">$cred</a> · <a href="$fpre/about/">$abt</a> · <a href="$fpre/privacy/">$priv</a> · <a href="$fpre/dwg-to-pdf/">$g1</a> · <a href="$fpre/open-dwg-without-autocad/">$g2</a> · <a href="$fpre/dxf-to-pdf/">$g3</a> · <a href="$fpre/dwg-viewer/">$g4</a>

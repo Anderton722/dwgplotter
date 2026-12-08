@@ -32,3 +32,7 @@
 .doc figure { margin: 20px 0; }
 .doc figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
 .doc figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.doc .updated{color:var(--muted,#667);font-size:.9rem;margin:.2rem 0 .8rem}
+.doc .facts{border:1px solid rgba(127,127,127,.25);border-radius:12px;padding:.4rem 1.1rem .6rem;margin:1rem 0 1.4rem}
+.doc .facts h2{font-size:1.05rem;margin:.6rem 0 .3rem}
+.doc .facts ul{margin:.2rem 0;padding-left:1.2rem}

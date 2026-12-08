@@ -37,6 +37,7 @@ lang_page() { # code, html lang, title, description, og title, og description, c
       -e "s#<!--HREFLANG-->#$HREFLANG#" plotter/index.html > "dist/$1/index.html"
   guides "$7" "/$1" > dist/.gl.html; sed -i -e "/<!--GUIDES-->/{r dist/.gl.html" -e "d}" "dist/$1/index.html"
   py tools/prerender.py "$1" "dist/$1/index.html" # the text is in the HTML for search engines, not only filled in by the script
+  sed -i '/<noscript class="en-only">/d' "dist/$1/index.html" # the no-JS summary is English
 }
 guides() { # column of pages/guides.tsv, language prefix: the home page's list of guides
   tr -d '\r' < pages/guides.tsv | awk -F'\t' -v c="$1" -v p="$2" '{ printf "        <li><a href=\"%s/%s/\">%s</a></li>\n", p, $1, $c }'
@@ -52,6 +53,7 @@ lang_page zh zh-Hans "DWG 转 PDF 在线转换 · CAD 在线看图 – 免费，
   printf '<url><loc>https://dwgplotter.com/</loc></url>\n'
   SLUGS="$(tr -d '\r' < pages/guides.tsv | cut -f1) about privacy $(grep -o '^page en ac[0-9]*' pages/versions.sh | cut -d' ' -f3)"
   SLUGS="$SLUGS free-sample-dxf-files"
+  printf '<url><loc>https://dwgplotter.com/free-dwg-viewers-compared/</loc></url>\n' # English only
   for p in zh $SLUGS; do printf '<url><loc>https://dwgplotter.com/%s/</loc></url>\n' "$p"; done
   for p in $SLUGS; do printf '<url><loc>https://dwgplotter.com/zh/%s/</loc></url>\n' "$p"; done # only English and Chinese guides are indexed (LEARNING.md, 8 Dec)
   printf '</urlset>\n'; } > dist/sitemap.xml
@@ -68,3 +70,4 @@ printf 'google.com, pub-5758232042156871, DIRECT, f08c47fec0942fa0\n' > dist/ads
 # Google Analytics 4 (with consent defaults for the EEA, UK and Switzerland) before </head> on every page.
 py -c "import pathlib,sys; t=pathlib.Path('pages/ga4.html').read_text(encoding='utf-8'); [p.write_text(p.read_text(encoding='utf-8').replace('</head>', t+'</head>',1), encoding='utf-8') for p in pathlib.Path('dist').rglob('*.html')]"
 echo "built dist: $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)"
+py tools/llmsfull.py # dist/llms-full.txt: plain text of the English pages for AI assistants

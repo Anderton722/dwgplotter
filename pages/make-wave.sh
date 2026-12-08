@@ -69,3 +69,4 @@ page es dwg-incompatible-version "¿DWG creado con una versión incompatible? C�
 page fr dwg-incompatible-version "DWG créé par une version incompatible ? Comment l'ouvrir" "Pourquoi un DWG indique une version incompatible, comment connaître sa version et cinq façons de l'ouvrir, l'imprimer ou le convertir. Gratuit, sans envoi."
 page de dwg-incompatible-version "DWG mit inkompatibler Version erstellt? So öffnen Sie sie" "Warum eine DWG eine inkompatible Version meldet, wie Sie die Version prüfen und fünf Wege, sie zu öffnen, zu drucken oder umzuwandeln. Kostenlos, ohne Upload."
 page zh dwg-incompatible-version "DWG 由不兼容的版本创建？如何打开" "为什么 DWG 提示由不兼容的版本创建、如何查看其版本，以及打开、打印或转换它的五种方法。免费，不上传。"
+page en free-dwg-viewers-compared "Free DWG Viewers Compared (2026)" "An honest comparison of free DWG viewers: desktop viewers, online viewers that upload your file, and in-browser viewers with no upload. Features, PDF plotting, versions and limits."

@@ -63,7 +63,7 @@ for l in es fr de; do sed -i 's#</head>#<meta name="robots" content="noindex, fo
 for l in es fr de it pt; do find dist/$l -mindepth 2 -name index.html -exec sed -i 's#</head>#<meta name="robots" content="noindex, follow">\n</head>#' {} +; done
 # Google AdSense: account tag and Auto ads script on every page, and ads.txt authorising the account.
 ADS='ca-pub-5758232042156871'
-find dist -name '*.html' -not -path 'dist/zh/*' -exec sed -i "s#</head>#<meta name=\"google-adsense-account\" content=\"$ADS\">\n<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$ADS\" crossorigin=\"anonymous\"></script>\n</head>#" {} +
+py tools/ads.py "$ADS" # account tag; ad script loads after first interaction (D7)
 printf 'google.com, pub-5758232042156871, DIRECT, f08c47fec0942fa0\n' > dist/ads.txt
 # Google Analytics 4 (with consent defaults for the EEA, UK and Switzerland) before </head> on every page.
 py -c "import pathlib,sys; t=pathlib.Path('pages/ga4.html').read_text(encoding='utf-8'); [p.write_text(p.read_text(encoding='utf-8').replace('</head>', t+'</head>',1), encoding='utf-8') for p in pathlib.Path('dist').rglob('*.html')]"

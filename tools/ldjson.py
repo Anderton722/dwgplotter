@@ -35,7 +35,7 @@ def strings(lang):
 def home(lang):
     d = strings(lang)
     url = 'https://dwgplotter.com' + HOME[lang]
-    desc = ENTITY if lang == 'en' else d['lead']
+    desc = ENTITY if lang == 'en' else strip(d['lead'])
     app = {'@type': ['WebApplication', 'SoftwareApplication'], '@id': 'https://dwgplotter.com/#app', 'name': 'DWG Plotter', 'url': url, 'description': desc,
            'applicationCategory': 'DesignApplication', 'operatingSystem': 'Any (web browser)', 'publisher': {'@id': 'https://dwgplotter.com/#org'}, 'sameAs': [GITHUB], 'browserRequirements': 'Requires JavaScript and WebAssembly', 'inLanguage': HL[lang],
            'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},

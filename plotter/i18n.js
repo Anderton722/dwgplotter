@@ -278,7 +278,7 @@ const de = {
 
 const zh = {
   badge: '您的图纸绝不会被上传', h1a: '将 DWG 转为 PDF。', h1b: '免费，在浏览器中完成。',
-  lead: '无需 AutoCAD 即可打开 DWG 和 DXF 图纸。无需安装软件，不上传任何内容。',
+  lead: 'DWG 转 PDF 在线免费：把 DWG 或 DXF 文件拖进本页，即可在浏览器里转换为矢量 PDF，无需 AutoCAD、无需注册，文件不上传。截至 2026 年 12 月，支持 AutoCAD R14 到 2026 版保存的 DWG（AC1014–AC1032）。<a href="/zh/dwg-to-pdf/">DWG 转 PDF 图文教程</a>',
   'drop.title': '将 DWG 或 DXF 文件拖到此处', 'drop.sub': '或点击选择文件',
   fine: '您的图纸绝不会被上传。如果它链接了其他 DWG 文件（外部参照），请一并拖入，也可以直接拖入收到的 .zip 压缩包。',
   'about.1h': '无需 AutoCAD，DWG 转 PDF',

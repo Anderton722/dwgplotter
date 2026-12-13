@@ -85,3 +85,17 @@ Source: https://github.com/Anderton722/dwgplotter
 
 Known gaps: some SHX fonts are substituted, DXF is model-space only, and complex hatches can differ from AutoCAD's output. Feedback on drawings that render wrong is very welcome.
 ```
+
+## 6. Three more list PRs (prepared 13 Dec; not opened: needs the user's go-ahead)
+a) mcuking/Awesome-WebAssembly-Applications, section "Online Productive Tools" (end of section, before "### Machine Learning"):
+```
+- [[DWG Plotter] Free, open-source (GPL-3.0) DWG/DXF viewer and DWG-to-PDF plotter that runs entirely in the browser: LibreDWG compiled to WebAssembly reads the drawing locally, nothing is uploaded](https://dwgplotter.com/)
+```
+b) uretgec/awesome-web-online-tools: new "### CAD Viewer" section before "### Crontab", plus Contents line `  - [CAD Viewer](#cad-viewer) (1)`:
+```
+- [DWG Plotter](https://dwgplotter.com/) - View DWG and DXF drawings in the browser and plot them to vector PDF, PNG or JPG; files are read locally, never uploaded. 🆓 [🔓](https://github.com/Anderton722/dwgplotter)
+```
+c) diegoleme/awesome-open-source-alternatives: under Design and Photo, new "### [AutoCAD](https://www.autodesk.com/products/autocad)" before Canva, Contents `  - [AutoCAD](#autocad)` after Adobe Photoshop; disclose authorship:
+```
+- [DWG Plotter](https://github.com/Anderton722/dwgplotter) - Partial replacement: views DWG/DXF and plots layouts to PDF in the browser; no editing.
+```

@@ -100,7 +100,7 @@ page de open-dwg-without-autocad "So öffnen Sie eine DWG-Datei ohne AutoCAD" "S
 page de dxf-to-pdf "DXF in PDF: DXF-Zeichnung kostenlos online umwandeln" "Wandeln Sie eine DXF-Zeichnung kostenlos im Browser in PDF um. Druckt die Modellzeichnung mit Linienstärken und Linientypen. Nichts wird hochgeladen."
 page de privacy "Datenschutzerklärung" "Wie DWG Plotter mit Ihren Zeichnungen und Daten umgeht. Zeichnungen werden in Ihrem Browser gelesen und nie hochgeladen."
 
-page zh dwg-to-pdf "如何免费将 DWG 转为 PDF，无需 AutoCAD" "在浏览器中免费将 DWG 图纸转为 PDF。每个布局按原样打印，保留线宽，可选黑白或彩色。不上传任何内容。"
+page zh dwg-to-pdf "CAD 转 PDF 在线免费：DWG 图纸一键转 PDF" "CAD 转 PDF 在线免费：把 DWG/DXF 图纸拖进浏览器，每个布局按原样输出矢量 PDF，保留线宽，黑白或彩色。无需 AutoCAD，不上传文件。"
 page zh open-dwg-without-autocad "没有 AutoCAD 如何打开 DWG 文件" "没有 AutoCAD 时打开和查看 DWG 图纸的方法，包括可在浏览器中免费使用并保存为 PDF 的查看器。"
 page zh dxf-to-pdf "DXF 转 PDF：免费在线转换 DXF 图纸" "在浏览器中免费将 DXF 图纸转为 PDF。打印模型图形，保留线宽和线型。不上传任何内容。"
 page zh privacy "隐私政策" "DWG Plotter 如何处理您的图纸和数据。图纸在您的浏览器中读取，绝不会上传。"

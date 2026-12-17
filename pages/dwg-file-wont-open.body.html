@@ -4,6 +4,18 @@
 
 <p>More help with specific errors: <a href="/dwg-file-wont-open/#not-valid">"Drawing file is not valid"</a> and <a href="/dwg-incompatible-version/">created by an incompatible version</a>.</p>
 
+<h2 id="seen-here">What we see when files fail to open here</h2>
+<p>Since December 2026 the viewer has recorded, without the file or its name, why a file could not be opened. These are the causes, most common first:</p>
+<ol>
+  <li><strong>A real DWG that stops partway through reading.</strong> Most failures are genuine drawings (AutoCAD 2004 to 2026 formats) that are damaged inside or contain objects from specialist software. Check the version with the <a href="/dwg-version-checker/">version checker</a>, then follow the <a href="#not-valid">"not valid" fixes</a>: a fresh copy, then RECOVER, or ask the sender for a PDF.</li>
+  <li><strong>A file with no file ending.</strong> Email and chat apps sometimes drop the ".dwg". If the version checker shows a code such as AC1032, rename the file to end in .dwg.</li>
+  <li><strong>A PDF.</strong> The drawing has already been plotted; open it in any PDF reader.</li>
+  <li><strong>A file that is not a drawing at all,</strong> even though it ends in .dwg: usually a cut-off download or a renamed file.</li>
+  <li><strong>A .bak file.</strong> This is an AutoCAD backup: rename a copy to .dwg and open it.</li>
+  <li><strong>A .prt or other 3D model file.</strong> These come from other CAD programs (such as NX or Creo) and are not DWG drawings; ask for a DWG or PDF export.</li>
+  <li><strong>Office files, images and text files</strong> picked by mistake, and empty zip files.</li>
+</ol>
+
 <h2>1. The download is incomplete or damaged</h2>
 <p>Email systems and messaging apps sometimes cut off or block DWG attachments. Check the file size: a drawing of a few kilobytes, or 0 bytes, is broken. Ask the sender to send it again, ideally zipped or through a file-sharing link.</p>
 
@@ -45,17 +57,17 @@
 <p>Usually not. A file from a newer version normally gives a different message about an incompatible version. See <a href="/dwg-incompatible-version/">DWG created by an incompatible version</a>.</p>
 
 <h3>Fixes, from quickest to slowest</h3>
-<h3 class="step">1. Get a fresh copy</h4>
+<h3 class="step">1. Get a fresh copy</h3>
 <p>Check the file size. A drawing of 0 bytes or a few kilobytes is broken. Ask the sender to send it again, zipped or through a file-sharing link, because email systems sometimes cut off or block DWG attachments.</p>
-<h3 class="step">2. Open it in a different program</h4>
+<h3 class="step">2. Open it in a different program</h3>
 <p>Programs read damaged files differently. Try the <a href="/dwg-viewer/">free DWG viewer</a> here: if it opens, save the drawing as a PDF straight away.</p>
-<h3 class="step">3. Use the backup file</h4>
+<h3 class="step">3. Use the backup file</h3>
 <p>AutoCAD keeps the previous save as a .bak file in the same folder. Copy it, rename the copy from .bak to .dwg and open it. You lose only the changes since the last save.</p>
-<h3 class="step">4. Look for an autosave file</h4>
+<h3 class="step">4. Look for an autosave file</h3>
 <p>Autosave files end in .sv$ and are kept in the temporary folder set in the program's options. Copy one, rename it to .dwg and open it.</p>
-<h3 class="step">5. Run Recover in AutoCAD</h4>
+<h3 class="step">5. Run Recover in AutoCAD</h3>
 <p>If you have AutoCAD or a similar CAD program, use the RECOVER command (or "Drawing Utilities &gt; Recover") instead of a normal open. It repairs what it can and reports what it fixed. Run AUDIT afterwards.</p>
-<h3 class="step">6. Insert it into a new drawing</h4>
+<h3 class="step">6. Insert it into a new drawing</h3>
 <p>If Recover fails, start a new drawing and insert the damaged file as a block, or attach it as an xref. This sometimes brings back the geometry when the file's header is damaged.</p>
 
 <h3>The file is not really a DWG</h3>
